@@ -160,8 +160,21 @@ addEventListener('resize',resize);
 resize();build();requestAnimationFrame(frame);
 
 // music: song.mp3 already starts at 1:40 of the original, so looping repeats that part
-const song=new Audio('song.mp3');
+const song=new Audio('./song.mp3');
 song.loop=true;
-const playSong=()=>{if(song.paused)song.play().catch(()=>{});};
-playSong(); // browsers usually block this until the first tap
-['pointerup','click','keydown'].forEach(ev=>addEventListener(ev,playSong));
+song.preload='auto';
+song.volume=.7;
+const musicButton=$('m');
+const updateMusicButton=()=>{musicButton.textContent=song.paused?'Music: Off':'Music: On';};
+const playSong=()=>{
+  song.play().then(updateMusicButton).catch(updateMusicButton);
+};
+const toggleSong=()=>{
+  if(song.paused)playSong();
+  else{song.pause();updateMusicButton();}
+};
+playSong();
+['pointerdown','keydown'].forEach(ev=>addEventListener(ev,playSong,{once:true}));
+musicButton.addEventListener('click',e=>{e.stopPropagation();toggleSong();});
+song.addEventListener('play',updateMusicButton);
+song.addEventListener('pause',updateMusicButton);
