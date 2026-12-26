@@ -165,14 +165,17 @@ song.loop=true;
 song.preload='auto';
 song.volume=.7;
 const musicButton=$('m');
-const updateMusicButton=()=>{musicButton.textContent=song.paused?'Music: Off':'Music: On';};
+let musicWanted=true;
+const updateMusicButton=()=>{musicButton.textContent=musicWanted?'Music: On':'Music: Off';};
 const playSong=()=>{
+  musicWanted=true;
   song.play().then(updateMusicButton).catch(updateMusicButton);
 };
 const toggleSong=()=>{
-  if(song.paused)playSong();
-  else{song.pause();updateMusicButton();}
+  if(song.paused){playSong();}
+  else{musicWanted=false;song.pause();updateMusicButton();}
 };
+updateMusicButton();
 playSong();
 ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,playSong,{once:true}));
 musicButton.addEventListener('click',e=>{e.stopPropagation();toggleSong();});
