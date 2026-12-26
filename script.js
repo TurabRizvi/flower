@@ -175,8 +175,8 @@ const toggleSong=()=>{
   else{musicWanted=false;song.pause();updateMusicButton();}
 };
 updateMusicButton();
-playSong();
-['pointerdown','keydown'].forEach(ev=>addEventListener(ev,playSong,{passive:true}));
+setTimeout(playSong,1000);
+['pointerdown','keydown'].forEach(ev=>addEventListener(ev,playSong,{passive:true,once:true}));
 musicButton.addEventListener('click',e=>{e.stopPropagation();toggleSong();});
 song.addEventListener('play',updateMusicButton);
 song.addEventListener('pause',updateMusicButton);
