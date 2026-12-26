@@ -160,15 +160,14 @@ addEventListener('resize',resize);
 resize();build();requestAnimationFrame(frame);
 
 // music: song.mp3 already starts at 1:40 of the original, so looping repeats that part
-const song=new Audio('./song.mp3');
-song.loop=true;
-song.preload='auto';
+const song=$('music');
 song.volume=.7;
 const musicButton=$('m');
 let musicWanted=true;
 const updateMusicButton=()=>{musicButton.textContent=musicWanted?'Music: On':'Music: Off';};
 const playSong=()=>{
   musicWanted=true;
+  song.muted=false;
   song.play().then(updateMusicButton).catch(updateMusicButton);
 };
 const toggleSong=()=>{
@@ -177,7 +176,7 @@ const toggleSong=()=>{
 };
 updateMusicButton();
 playSong();
-['pointerdown','keydown'].forEach(ev=>addEventListener(ev,playSong,{once:true}));
+['pointerdown','keydown'].forEach(ev=>addEventListener(ev,playSong,{passive:true}));
 musicButton.addEventListener('click',e=>{e.stopPropagation();toggleSong();});
 song.addEventListener('play',updateMusicButton);
 song.addEventListener('pause',updateMusicButton);
