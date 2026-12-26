@@ -163,7 +163,7 @@ resize();build();requestAnimationFrame(frame);
 const song=$('music');
 song.volume=.7;
 const musicButton=$('m');
-let musicWanted=true;
+let musicWanted=false;
 const updateMusicButton=()=>{musicButton.textContent=musicWanted?'Music: On':'Music: Off';};
 const playSong=()=>{
   musicWanted=true;
@@ -175,8 +175,6 @@ const toggleSong=()=>{
   else{musicWanted=false;song.pause();updateMusicButton();}
 };
 updateMusicButton();
-setTimeout(playSong,1000);
-['pointerdown','keydown'].forEach(ev=>addEventListener(ev,playSong,{passive:true,once:true}));
 musicButton.addEventListener('click',e=>{e.stopPropagation();toggleSong();});
 song.addEventListener('play',updateMusicButton);
 song.addEventListener('pause',updateMusicButton);
